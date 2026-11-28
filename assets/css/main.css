@@ -13,10 +13,10 @@
     --ink-2: #4D5562;
     --ink-3: #8A909B;
     --line: #E3E4E9;
-    --accent: #46566E;
-    --accent-ink: #2E3B50;
-    --accent-tint: #E6E8EF;
-    --highlight: #8FA0BC;
+    --accent: #2F52A0;
+    --accent-ink: #223D7D;
+    --accent-tint: #E5EBF8;
+    --highlight: #7C97D1;
     --yellow-soft: #E8E7EC;
     --dot: transparent;
 
@@ -273,7 +273,7 @@ html[data-lang="en"] body [lang="ko"] { display: none !important; }
     align-items: center; gap: clamp(40px, 6vw, 88px);
 }
 .hero .eyebrow { margin-bottom: 24px; }
-.hero .lead { max-width: 560px; margin-top: 28px; }
+.hero .lead { max-width: none; margin-top: 28px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
 
 .hero-visual { position: relative; justify-self: end; width: 100%; max-width: 400px; }
@@ -358,7 +358,7 @@ html[data-lang="en"] body [lang="ko"] { display: none !important; }
 /* ---------- Sub pages — shared ---------- */
 .page-hero { padding: clamp(48px, 7vw, 96px) 0 clamp(48px, 7vw, 88px); }
 .page-hero .eyebrow { margin-bottom: 20px; }
-.page-hero .lead { max-width: 640px; margin-top: 24px; }
+.page-hero .lead { max-width: none; margin-top: 24px; }
 .page-hero--split .container {
     display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr);
     align-items: center; gap: clamp(40px, 6vw, 88px);
@@ -378,7 +378,7 @@ html[data-lang="en"] body [lang="ko"] { display: none !important; }
     margin: 0;
     font-size: clamp(22px, 3vw, 34px); font-weight: 700; line-height: 1.45; letter-spacing: -0.03em;
 }
-.quote p { margin-top: 20px; color: rgba(255, 255, 255, .78); max-width: 720px; }
+.quote p { margin-top: 20px; color: rgba(255, 255, 255, .78); max-width: none; }
 
 /* About — story timeline */
 .timeline { border-top: 1px solid var(--line); }
@@ -685,7 +685,7 @@ body { background-color: var(--bg); }
 
 .card { box-shadow: none; }
 
-.mark { background: linear-gradient(transparent 62%, #C9D2E3 62%); border-radius: 2px; }
+.mark { background: linear-gradient(transparent 62%, #C6D4F0 62%); border-radius: 2px; }
 
 /* Portrait — compact, plain rounded photo */
 .hero-visual { position: relative; justify-self: end; width: 100%; max-width: 280px; }
@@ -715,7 +715,7 @@ body { background-color: var(--bg); }
 .jump-nav a:hover { border-color: var(--accent); background: var(--accent-tint); color: var(--ink); }
 .link-card:hover { border-color: var(--accent); color: var(--ink); background: var(--accent-tint); }
 
-::selection { background: #C9D2E3; color: var(--ink); }
+::selection { background: #C6D4F0; color: var(--ink); }
 
 @media (max-width: 760px) {
     .hero-visual { order: -1; justify-self: start; max-width: 200px; }
@@ -854,3 +854,9 @@ body { background-color: var(--bg); }
 .creative-strip .is-hi img { border-color: var(--accent); }
 .creative-strip figcaption { margin-top: 6px; font-size: 12px; color: var(--ink-2); }
 .creative-strip figcaption b { color: var(--accent); }
+
+/* Paragraph wrapping — wider measure, avoid one-word last lines */
+p, li, dd, .lead { text-wrap: pretty; }
+
+/* Intro paragraphs ? wrap at commas, keep each line as wide as possible */
+.lead .cl { display: inline-block; max-width: 100%; }
